@@ -1,0 +1,69 @@
+/* 장 페이지 공용 반응형·인쇄 스타일 — 각 장 <head> 끝에서 불러온다.
+   데스크톱(861px 이상) 화면은 바꾸지 않는다. 모든 규칙은 아래 미디어쿼리 안에만 둔다.
+   목차 접기 버튼과 .toc-body 묶음은 assets/toc-toggle.js가 만든다(스크립트가 없으면 목차가 펼쳐진 채 보인다). */
+
+.toc-toggle { display: none; }
+
+@media (max-width: 860px) {
+  .layout { display: block; min-height: 0; }
+
+  /* 사이드바 → 본문 위 머리말 */
+  nav {
+    display: flex; flex-wrap: wrap; align-items: center;
+    width: 100%; min-width: 0; height: auto; max-height: none;
+    position: static; overflow: visible;
+    border-right: none; border-bottom: 1px solid var(--border, #d0d7de);
+    padding: 6px 0 0;
+  }
+  nav > a.toc-home {
+    flex: 1 1 auto; order: 1;
+    margin-bottom: 0 !important; border-bottom: none !important;
+    padding-top: 10px !important; padding-bottom: 10px !important;
+  }
+  nav > .toc-toggle {
+    order: 2; display: inline-flex; align-items: center; gap: 6px;
+    margin: 0 12px 0 8px; padding: 0 14px; min-height: 40px;
+    font: inherit; font-size: 14px; font-weight: 600; line-height: 1;
+    color: var(--accent, #b45309); background: #fff;
+    border: 1px solid var(--border, #d0d7de); border-radius: 8px; cursor: pointer;
+  }
+  nav > .toc-toggle:focus-visible { outline: 2px solid var(--accent, #b45309); outline-offset: 2px; }
+  nav > .toc-toggle .toc-caret { font-size: 10px; transition: transform .15s; }
+  nav.toc-open > .toc-toggle .toc-caret { transform: rotate(180deg); }
+  nav > .ip-search { order: 3; flex: 1 1 100%; margin-bottom: 0; border-bottom: none; padding: 8px 14px 10px; }
+  nav > .toc-body { order: 4; flex: 1 1 100%; border-top: 1px solid var(--border, #d0d7de); padding: 8px 0 14px; }
+  nav:not(.toc-open) > .toc-body { display: none; }
+  nav .toc-body a { padding-top: 9px; padding-bottom: 9px; }
+
+  /* iPhone이 입력창 포커스 때 화면을 확대하지 않도록 16px 이상 */
+  nav .ip-search input { font-size: 16px; padding-top: 8px; padding-bottom: 8px; }
+  nav .ip-search .ip-clear { font-size: 20px; padding: 4px 6px; }
+
+  /* 본문: 읽기 폭 확보, 넘침 방지 */
+  main { width: auto; max-width: none; min-width: 0; padding: 20px 16px 48px; overflow-wrap: break-word; }
+  main .reading { min-width: 0; }
+  main img, main svg, main video, main iframe { max-width: 100%; }
+  main img { height: auto; }
+  main pre { max-width: 100%; overflow-x: auto; }
+  main .rt-scroll, main .tbl-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  main h1 { font-size: 1.8rem; }
+  main h1, main h2, main h3 { word-break: keep-all; }
+  main .level-header { flex-wrap: wrap; row-gap: 4px; }
+  main .level-header > * { flex-shrink: 0; }
+  main .level-header > .level-desc { flex-basis: 100%; }
+  main th, main td { word-break: keep-all; }
+  /* 실습 예시: 복사 버튼이 프롬프트 첫 줄을 가리지 않게 */
+  main pre.code-block { padding-top: 44px; }
+  main .copy-btn { font-size: 13px; padding: 6px 12px; }
+  main .version-row { flex-direction: column; gap: 0; }
+  main .vlabel { min-width: 0; }
+}
+
+@media print {
+  .layout { display: block; }
+  nav, .toc-toggle, .ip-search { display: none !important; }
+  main { display: block; width: auto; max-width: none; min-width: 0; padding: 0; overflow: visible; }
+  main .reading { max-width: none; }
+  main pre { white-space: pre-wrap; }
+  .chapter-nav { display: none; }
+}

@@ -38,7 +38,9 @@
       '.ss-item .ss-h{font-size:14px;font-weight:600;color:#b45309;font-family:SFMono-Regular,Consolas,monospace;}',
       '.ss-item .ss-p{font-size:12px;color:#636c76;margin-top:2px;}',
       '.ss-msg{padding:14px 16px;color:#636c76;font-size:13px;}',
-      '.ss-hint{margin-top:8px;font-size:12px;color:#636c76;}'
+      '.ss-hint{margin-top:8px;font-size:12px;color:#636c76;}',
+      // iPhone이 입력창 포커스 때 화면을 확대하지 않도록 좁은 화면에서는 16px
+      '@media (max-width:860px){.ss-wrap input{font-size:16px;}}'
     ].join('');
     document.head.appendChild(style);
 
