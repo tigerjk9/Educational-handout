@@ -61,7 +61,8 @@
       '.ss-results{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid #d0d7de;border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.12);max-height:62vh;overflow-y:auto;z-index:30;display:none;}',
       '.ss-results.show{display:block;}',
       '.ss-list{list-style:none;margin:0;padding:0;}',
-      '.ss-item{display:block;padding:10px 16px;border-bottom:1px solid #eef1f4;color:#1f2328;cursor:pointer;}',
+      '.ss-item{display:block;border-bottom:1px solid #eef1f4;}',
+      '.ss-item > a{display:block;padding:10px 16px;color:#1f2328;text-decoration:none;}',
       '.ss-item:last-child{border-bottom:none;}',
       '.ss-item:hover,.ss-item.ss-active{background:#fff8f0;}',
       '.ss-item.ss-active{box-shadow:inset 3px 0 0 #b45309;}',
@@ -90,7 +91,7 @@
       '<label class="ss-sr" for="ss-input">핸드북 전체 검색</label>' +
       '<input type="search" id="ss-input" placeholder="핸드북 전체 검색 — 낱말·용어·시나리오…" autocomplete="off" spellcheck="false"' +
         ' role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ss-listbox" aria-describedby="ss-hint">' +
-      '<div class="ss-results">' +
+      '<div class="ss-results" tabindex="-1">' +
         '<ul class="ss-list" id="ss-listbox" role="listbox" aria-label="검색 결과"></ul>' +
         '<div class="ss-more"></div>' +
         '<div class="ss-msg"></div>' +
@@ -243,11 +244,13 @@
       msg.textContent = '';
       list.innerHTML = current.map(function (e, k){
         var sn = snippet(e.text, terms);
-        return '<li class="ss-item" role="option" id="ss-opt-' + k + '" aria-selected="false" data-href="' + escHtml(href(e, raw)) + '">' +
+        // option 안에 실제 링크를 둔다(새 탭에서 열기·링크 복사 가능). 포커스는 입력창에 두므로 tabindex=-1
+        return '<li class="ss-item" role="option" id="ss-opt-' + k + '" aria-selected="false">' +
+          '<a href="' + escHtml(href(e, raw)) + '" tabindex="-1">' +
           '<div class="ss-h">' + markHtml(e.heading, terms) + '</div>' +
           '<div class="ss-p">' + (e.type === '문서' ? '문서 첫머리' : escHtml(e.doc.title) + (e.section ? ' › ' + escHtml(e.section) : '') + ' · ' + escHtml(e.type)) + '</div>' +
           (sn ? '<div class="ss-s">' + markHtml(sn, terms) + '</div>' : '') +
-        '</li>';
+        '</a></li>';
       }).join('');
       more.textContent = scored.length > MAX ? ('결과 ' + scored.length + '건 중 앞의 ' + MAX + '건입니다. 낱말을 더 붙이면 좁혀집니다.') : '';
       show();
@@ -257,7 +260,7 @@
     function href(e, raw){ return e.doc.path + '?q=' + encodeURIComponent(raw.trim()) + (e.id ? ('#' + e.id) : ''); }
     function go(i, newTab){
       var it = list.children[i]; if (!it) return;
-      var url = it.getAttribute('data-href');
+      var url = it.querySelector('a').getAttribute('href');
       if (newTab) window.open(url, '_blank', 'noopener'); else location.href = url;
     }
 
@@ -297,16 +300,11 @@
       }
     });
     // 결과·추천 검색어를 누를 때 입력창 포커스를 잃어 목록이 먼저 닫히지 않게
-    results.addEventListener('mousedown', function (e){ if (e.target.closest('.ss-item, .ss-sugg button')) e.preventDefault(); });
+    results.addEventListener('mousedown', function (e){ if (e.button === 0 && e.target.closest('.ss-item, .ss-sugg button')) e.preventDefault(); });
+    // 결과 클릭은 링크가 스스로 처리한다(Ctrl·가운데 클릭·우클릭 메뉴 포함)
     results.addEventListener('click', function (e){
-      var it = e.target.closest('.ss-item');
-      if (it){ go(Array.prototype.indexOf.call(list.children, it), e.ctrlKey || e.metaKey); return; }
       var b = e.target.closest('.ss-sugg button');
       if (b){ input.value = b.textContent; input.focus(); run(input.value); }
-    });
-    results.addEventListener('auxclick', function (e){
-      var it = e.target.closest('.ss-item');
-      if (it && e.button === 1){ e.preventDefault(); go(Array.prototype.indexOf.call(list.children, it), true); }
     });
     list.addEventListener('mousemove', function (e){
       var it = e.target.closest('.ss-item');

@@ -34,6 +34,9 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
   main .fig-hint { display: block; text-align: center; font-size: 12px; color: var(--text-dim, #636c76); margin-top: 4px; }
 }
 
+/* 화면에는 보이지 않고 화면낭독기만 읽는 글(복사 성공 알림 등) */
+.sr-only { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
 /* ── 실습 예시: 복사 실패 안내 ── */
 .copy-msg { margin: 6px 0 0; padding: 8px 12px; border-radius: 6px; font-size: 13px; background: #fff8c5; border: 1px solid #d4a72c; color: #5c3900; }
 .copy-msg:empty { display: none; }

@@ -1,8 +1,8 @@
 /* 점검 문항 페이지 전용 — 의존성·빌드 없음.
    - 객관식: 보기를 라디오로 고르고 '정답 확인'으로 채점. 정답은 페이지에 적힌 '정답: ③' 줄에서 읽는다.
    - 단답: 답을 적고 '정답 확인'. 띄어쓰기·대소문자·붙임표는 무시하고 정답 줄의 표현과 비교한다.
-   - 서술형: 입력칸에 레이블을 달고, 쓴 내용을 이 탭(sessionStorage)에 보관한다.
-   - 고른 보기·쓴 답은 새로고침해도 남고, 탭을 닫거나 '내 답 모두 지우기'를 누르면 사라진다.
+   - 서술형: 입력칸에 레이블만 단다. 원문 안내("저장·전송·채점되지 않습니다")대로 서술형 답은 어디에도 저장하지 않는다.
+   - 객관식 선택과 단답은 이 탭(sessionStorage)에 보관해 새로고침해도 남고, 탭을 닫거나 '내 답 모두 지우기'를 누르면 사라진다.
    문항·정답·해설 내용은 건드리지 않는다. 스크립트가 없으면 원래처럼 읽기 전용으로 보인다. */
 (function () {
   'use strict';
@@ -10,6 +10,8 @@
   var CIRCLED = '①②③④⑤⑥⑦⑧⑨';
   var KEY = 'ax-handbook-quiz:' + location.pathname;
 
+  // 정답 낱말 뒤에 부정 표현이 붙으면("…가 아니다") 맞음으로 치지 않는다
+  var NEGATION = /아니|아님|아냐|않|없|틀리|틀린|틀렸|못|\bnot\b|\bno\b|n't|isnt|wrong/i;
   function norm(s){ return (s || '').toLowerCase().replace(/[\s\-‐–—_·.,'"“”‘’()]/g, ''); }
 
   ready(function () {
@@ -51,7 +53,7 @@
     ].join('');
     document.head.appendChild(style);
 
-    var counts = { mcq: [], short: [], essay: [] };
+    var counts = { mcq: [], short: [], essay: [] }, essayIds = [];
 
     function answerDetails(card){
       var ds = card.querySelectorAll('details.reveal');
@@ -149,8 +151,10 @@
         anchor.parentNode.insertBefore(wrap, anchor);
         var sbtn = acts.querySelector('button'), sout = acts.querySelector('.qz-result');
         var isRight = function () {
-          var v = norm(state.text[id]);
-          return !!v && accept.some(function (a) { return v.indexOf(a) >= 0; });
+          var rawv = state.text[id] || '', v = norm(rawv);
+          if (!v || NEGATION.test(rawv)) return false;
+          // 정답 표현을 담고, 그 밖에 덧붙인 글이 짧을 때만(예: '환각 현상') 맞음
+          return accept.some(function (a) { return v.indexOf(a) >= 0 && v.length - a.length <= 6; });
         };
         var sgrade = function (announce) {
           if (!norm(state.text[id])) { setResult(sout, 'info', '답을 먼저 적어 보세요.'); return; }
@@ -183,19 +187,22 @@
         if (note && note.classList.contains('answer-note')) {
           note.id = id + '-note';
           textarea.setAttribute('aria-describedby', (stem ? stem.id + ' ' : '') + note.id);
-          if (store) note.textContent = '※ 입력 내용은 이 탭에만 임시로 보관되고(탭을 닫으면 사라짐) 전송·채점되지 않습니다. 스스로 정리해 본 뒤 아래와 대조하세요.';
         } else if (stem) {
           textarea.setAttribute('aria-describedby', stem.id);
         }
-        textarea.value = state.text[id] || '';
+        essayIds.push(id);
         var tt;
         textarea.addEventListener('input', function () {
-          state.text[id] = textarea.value;
-          clearTimeout(tt); tt = setTimeout(function () { save(); updateScore(); }, 300);
+          clearTimeout(tt); tt = setTimeout(updateScore, 300);   // 현황 숫자만 갱신, 저장하지 않음
         });
-        counts.essay.push(function () { return !!(state.text[id] || '').trim(); });
+        counts.essay.push(function () { return !!textarea.value.trim(); });
       }
     });
+
+    // 예전 판에서 보관된 서술형 답이 남아 있으면 쓰지 않고 지운다
+    var stale = false;
+    essayIds.forEach(function (eid) { if (eid in state.text) { delete state.text[eid]; stale = true; } });
+    if (stale) save();
 
     // ── 풀이 현황 + 지우기 ──
     var panel = document.createElement('div');
@@ -205,8 +212,8 @@
     panel.innerHTML = '<div class="qz-score"></div>' +
       '<button type="button" class="qz-btn qz-reset">내 답 모두 지우기</button>' +
       '<div class="qz-note">' + (store
-        ? '고른 보기와 쓴 답은 이 탭에만 보관되어 새로고침해도 남고, 탭을 닫으면 사라집니다.'
-        : '이 브라우저에서는 답을 보관할 수 없어 새로고침하면 사라집니다.') + '</div>';
+        ? '고른 보기와 단답은 이 탭에만 보관되어 새로고침해도 남고, 탭을 닫으면 사라집니다. 서술형 답은 보관하지 않습니다.'
+        : '이 브라우저에서는 고른 보기와 단답을 보관할 수 없어 새로고침하면 사라집니다.') + '</div>';
     var howto = main.querySelector('.howto');
     if (howto) howto.parentNode.insertBefore(panel, howto.nextSibling);
     else main.insertBefore(panel, main.firstChild);
