@@ -9,6 +9,7 @@
 (function () {
   'use strict';
   var DOCS = [
+    { path: 'strategy/Strategy_Declaration_Chapter.html', title: '0장 전략 선언: 무엇을 하지 않을 것인가' },
     { path: 'overview/AX_Overview_Chapter.html',       title: '1장 AX 개관과 공교육의 특수성' },
     { path: 'policy/Policy_Trends_Chapter.html',        title: '2장 국내외 정책·동향' },
     { path: 'framework/Strategy_Framework_Chapter.html', title: '3장 6대 영역 전략 프레임워크' },

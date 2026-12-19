@@ -12,8 +12,8 @@
 &nbsp;
 [![문항으로 점검](https://img.shields.io/badge/📝_자가_점검-11문항-92400e?style=for-the-badge)](https://tigerjk9.github.io/Educational-handout/quiz/Assessment_Quiz.html)
 
-![업데이트](https://img.shields.io/badge/updated-2026--07--05-f3d3a8?style=flat-square)
-![구성](https://img.shields.io/badge/chapters-7-fbe6cf?style=flat-square)
+![업데이트](https://img.shields.io/badge/updated-2026--12--20-f3d3a8?style=flat-square)
+![구성](https://img.shields.io/badge/chapters-0+7-fbe6cf?style=flat-square)
 ![대상](https://img.shields.io/badge/scope-K--12_·_Korea-eef1f4?style=flat-square)
 ![언어](https://img.shields.io/badge/lang-한국어-eef1f4?style=flat-square)
 ![검증](https://img.shields.io/badge/검증-5관점_멀티에이전트-dafbe1?style=flat-square)
@@ -22,7 +22,7 @@
 
 ---
 
-> **한 줄 요약** — AX는 태블릿을 나눠 주는 일이 아니라, 수업과 의사결정이 바뀌는 일이다. 이 핸드북은 그 전환을 **작게 시작해 검증하며 넓히는** 방법을 7개 장에 담았다 — 6장은 AI가 '일을 대신 수행하는' 에이전트 단계까지 내다본다.
+> **한 줄 요약** — AX는 태블릿을 나눠 주는 일이 아니라, 수업과 의사결정이 바뀌는 일이다. 이 핸드북은 그 전환을 **작게 시작해 검증하며 넓히는** 방법을 전략 선언(0장)과 일곱 개 장에 담았다 — 6장은 AI가 '일을 대신 수행하는' 에이전트 단계까지 내다본다.
 
 <br>
 
@@ -30,6 +30,7 @@
 
 | | 장 | 유형 | 핵심 |
 |:--:|---|:--:|---|
+| **0** | [전략 선언: 무엇을 하지 않을 것인가](https://tigerjk9.github.io/Educational-handout/strategy/Strategy_Declaration_Chapter.html) | 🧭 선언 | 포기 목록 다섯, 집중 셋, 전문적 학습공동체 |
 | **1** | [AX 개관과 공교육의 특수성](https://tigerjk9.github.io/Educational-handout/overview/AX_Overview_Chapter.html) | 📖 챕터 | 전산화→DX→AX, 공교육이 기업과 다른 5가지 |
 | **2** | [국내외 정책·동향](https://tigerjk9.github.io/Educational-handout/policy/Policy_Trends_Chapter.html) | 📖 챕터 | AI 디지털교과서의 부침, UNESCO·OECD·주요 7개국 |
 | **3** | [6대 영역 전략 프레임워크](https://tigerjk9.github.io/Educational-handout/framework/Strategy_Framework_Chapter.html) | 📖 챕터 | 거버넌스·인프라·교원역량·교육과정·평가·윤리 |
