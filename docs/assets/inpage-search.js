@@ -19,6 +19,7 @@
       '.ip-search .ip-row{position:relative;display:flex;align-items:center;}',
       '.ip-search input{width:100%;padding:7px 28px 7px 10px;font-size:13px;border:1px solid #d0d7de;border-radius:6px;background:#fff;color:#1f2328;outline:none;}',
       '.ip-search input:focus{border-color:#b45309;box-shadow:0 0 0 2px rgba(180,83,9,.15);}',
+      '.ip-search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;}',
       '.ip-search .ip-clear{position:absolute;right:6px;border:none;background:none;color:#636c76;cursor:pointer;font-size:16px;line-height:1;display:none;padding:2px 4px;}',
       '.ip-search .ip-count{margin-top:6px;font-size:11px;color:#636c76;min-height:13px;}',
       'mark.ip-hit{background:#fff3a3;color:inherit;border-radius:2px;padding:0 1px;}',

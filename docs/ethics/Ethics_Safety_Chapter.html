@@ -3,6 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI 윤리원칙, 생성형 AI의 교육적 위험, 학생 개인정보와 연령별 사용 규칙, 도구 도입 체크리스트. 핸드북 5장.">
+  <meta name="theme-color" content="#b45309">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="공교육 특화 AX 전략 핸드북">
+  <meta property="og:title" content="5장 · 윤리·안전·개인정보: 공교육 AX 전략 핸드북">
+  <meta property="og:description" content="AI 윤리원칙, 생성형 AI의 교육적 위험, 학생 개인정보와 연령별 사용 규칙, 도구 도입 체크리스트. 핸드북 5장.">
+  <meta property="og:url" content="https://tigerjk9.github.io/Educational-handout/ethics/Ethics_Safety_Chapter.html">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <title>5장 · 윤리·안전·개인정보: 공교육 AX 전략 핸드북</title>
   <style>
     :root {
@@ -89,16 +99,6 @@
     code { font-family: 'SFMono-Regular','Consolas','Liberation Mono',monospace; font-size: 13px; background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 4px; padding: 1px 6px; }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    /* ── 장 이동 ── */
-    .chapter-nav { display: flex; justify-content: space-between; gap: 16px; margin-top: 64px; border-top: 1px solid var(--border); padding-top: 24px; }
-    .chapter-nav a {
-      display: block; flex: 1; padding: 14px 18px; background: var(--bg2);
-      border: 1px solid var(--border); border-radius: 10px; color: var(--text); transition: border-color .15s;
-    }
-    .chapter-nav a:hover { border-color: var(--accent); text-decoration: none; }
-    .chapter-nav .dir { font-size: 12px; color: var(--text-dim); }
-    .chapter-nav .ttl { font-weight: 600; margin-top: 2px; }
-    .chapter-nav .next { text-align: right; }
     /* ── 표 ── */
     .tbl-wrap { overflow-x: auto; margin: 16px 0 24px; }
     table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.6; }
@@ -112,12 +112,13 @@
     .checklist li::before { content: '☐'; position: absolute; left: 4px; color: var(--accent); font-size: 16px; }
     @media (max-width: 640px) {
       main { padding: 40px 18px 60px; }
-      .chapter-nav { flex-direction: column; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/common.css">
   <link rel="stylesheet" href="../assets/responsive.css">
 </head>
 <body>
+<a class="skip-link" href="#content">본문 바로가기</a>
 <div class="layout">
 
 <nav>
@@ -141,12 +142,12 @@
   <a href="../quiz/Assessment_Quiz.html">7장 점검 문항 / Q&amp;A</a>
 </nav>
 
-<main>
+<main id="content" tabindex="-1">
  <article class="reading">
   <div class="chapter-eyebrow">5장</div>
   <h1>윤리·안전·개인정보</h1>
   <p class="lead">AX 전략에서 가장 나중으로 미뤄지지만 실제로는 가장 먼저 세워야 할 영역이다. 규범과 법, 위험과 안전장치를 한데 모아, 학교가 무엇을 지키고 무엇을 확인해야 하는지 실무 언어로 정리한다.</p>
-  <p class="source-line">주요 근거: <a href="https://www.moe.go.kr" target="_blank">교육부 「교육분야 AI 윤리원칙」</a> · <a href="https://www.pipc.go.kr" target="_blank">개인정보보호위원회</a> · <a href="https://www.law.go.kr/lsInfoP.do?lsiSeq=268543" target="_blank">AI 기본법</a> · <a href="https://artificialintelligenceact.eu/annex/3/" target="_blank">EU AI Act Annex III</a> (자료 수집일 2026-07-05)</p>
+  <p class="source-line">주요 근거: <a href="https://www.moe.go.kr" target="_blank" rel="noopener">교육부 「교육분야 AI 윤리원칙」</a> · <a href="https://www.pipc.go.kr" target="_blank" rel="noopener">개인정보보호위원회</a> · <a href="https://www.law.go.kr/lsInfoP.do?lsiSeq=268543" target="_blank" rel="noopener">AI 기본법</a> · <a href="https://artificialintelligenceact.eu/annex/3/" target="_blank" rel="noopener">EU AI Act Annex III</a> (자료 수집일 2026-07-05)</p>
 
   <div class="keypoints">
     <div class="kp-title">이 장에서 다루는 것</div>
@@ -248,15 +249,15 @@
 
   <h2 id="refs">참고 자료</h2>
   <ul style="font-size:14.5px;line-height:1.75;">
-    <li>「교육분야 인공지능 윤리원칙」(2022). <a href="https://www.moe.go.kr" target="_blank">교육부</a></li>
-    <li>「생성형 AI 개발·활용을 위한 개인정보 처리 안내서」(2025)·「아동·청소년 개인정보 보호 가이드라인」(2022). <a href="https://www.pipc.go.kr" target="_blank">개인정보보호위원회</a></li>
-    <li>개인정보 보호법 제22조의2·「인공지능 발전과 신뢰 기반 조성 등에 관한 기본법」(2026.1 시행). <a href="https://www.law.go.kr/lsInfoP.do?lsiSeq=268543" target="_blank">국가법령정보센터</a></li>
+    <li>「교육분야 인공지능 윤리원칙」(2022). <a href="https://www.moe.go.kr" target="_blank" rel="noopener">교육부</a></li>
+    <li>「생성형 AI 개발·활용을 위한 개인정보 처리 안내서」(2025)·「아동·청소년 개인정보 보호 가이드라인」(2022). <a href="https://www.pipc.go.kr" target="_blank" rel="noopener">개인정보보호위원회</a></li>
+    <li>개인정보 보호법 제22조의2·「인공지능 발전과 신뢰 기반 조성 등에 관한 기본법」(2026.1 시행). <a href="https://www.law.go.kr/lsInfoP.do?lsiSeq=268543" target="_blank" rel="noopener">국가법령정보센터</a></li>
     <li>생성형 AI의 인지 영향 연구(MIT Media Lab, Your Brain on ChatGPT)·시도교육청 생성형 AI 활용 지침(서울·경기)</li>
-    <li>EU AI Act Annex III(교육 분야 고위험 분류). <a href="https://artificialintelligenceact.eu/annex/3/" target="_blank">EU Artificial Intelligence Act</a> (자료 수집일 2026-07-05)</li>
+    <li>EU AI Act Annex III(교육 분야 고위험 분류). <a href="https://artificialintelligenceact.eu/annex/3/" target="_blank" rel="noopener">EU Artificial Intelligence Act</a> (자료 수집일 2026-07-05)</li>
   </ul>
 
   <div class="chapter-nav">
-    <a href="../practice/Practice_Manual.html" class="prev"><div class="dir">← 이전 장</div><div class="ttl">4장 학교 현장 적용</div></a>
+    <a href="../practice/Practice_Examples.html" class="prev"><div class="dir">← 이전 장</div><div class="ttl">4장 현장 적용 실습 예시</div></a>
     <a href="../agents/Agentic_AI_Chapter.html" class="next"><div class="dir">다음 장 →</div><div class="ttl">6장 생성형을 넘어 에이전트로</div></a>
   </div>
  </article>
