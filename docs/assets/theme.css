@@ -442,3 +442,9 @@ nav a:has(.dot-p)::before { border-color: var(--hb-purple); }
   main:has(> .reading) { display: flex; justify-content: center; }
   main .reading { width: 100%; }
 }
+
+/* 부록처럼 기본 초기화가 빠진 페이지 */
+body { margin: 0; }
+nav a { text-decoration: none; }
+.tool-card h2 { border-top: none !important; padding-top: 0 !important; margin-top: 0 !important; }
+.tool-card h2::before { display: none; }
