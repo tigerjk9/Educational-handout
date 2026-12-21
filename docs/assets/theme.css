@@ -444,6 +444,7 @@ nav a:has(.dot-p)::before { border-color: var(--hb-purple); }
 }
 
 /* 부록처럼 기본 초기화가 빠진 페이지 */
+*, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; }
 nav a { text-decoration: none; }
 .tool-card h2 { border-top: none !important; padding-top: 0 !important; margin-top: 0 !important; }
