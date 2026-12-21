@@ -314,7 +314,7 @@ hr { border-top-color: var(--hb-rule) !important; }
 .step-content p, .situation, .flow-box, .tip-box, .warning-box, details.reveal .reveal-body, .rubric { font-size: 15px !important; line-height: 1.75 !important; }
 .q-stem { font-size: 16.5px !important; line-height: 1.7; }
 ol.choices li { font-size: 15.5px !important; }
-.level-desc, .related-cmds { font-size: 14px !important; }
+.level-desc, .related-cmds, .version-box { font-size: 14.5px !important; }
 .step-content strong { font-size: 15.5px !important; }
 .card-title { font-size: 1.12rem !important; letter-spacing: -0.01em; }
 
