@@ -4,190 +4,274 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="교사·학교 관리자·교육정책 담당자를 위한 공교육 인공지능전환(AX) 안내서. 정책 → 전략 → 현장 → 윤리 → 에이전트를 7개 장으로 엮었습니다.">
-  <meta name="theme-color" content="#b45309">
+  <meta name="theme-color" content="#171a22">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="공교육 특화 AX 전략 핸드북">
   <meta property="og:title" content="공교육 특화 AX 전략 핸드북">
   <meta property="og:description" content="교사·학교 관리자·교육정책 담당자를 위한 공교육 인공지능전환(AX) 안내서. 정책 → 전략 → 현장 → 윤리 → 에이전트를 7개 장으로 엮었습니다.">
   <meta property="og:url" content="https://tigerjk9.github.io/Educational-handout/">
   <meta property="og:locale" content="ko_KR">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://tigerjk9.github.io/Educational-handout/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="공교육 특화 AX 전략 핸드북 · 닷커넥터 김진관">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="닷커넥터 김진관">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
   <title>공교육 특화 AX 전략 핸드북</title>
+  <link rel="stylesheet" href="assets/common.css">
+  <link rel="stylesheet" href="assets/fonts/pretendard/pretendard.css">
+  <link rel="stylesheet" href="assets/theme.css">
   <style>
-    :root {
-      --paper:#ffffff;
-      --wash:#fbf3e8;
-      --wash2:#f6ecdd;
-      --ink:#241c15;
-      --muted:#7b6d5d;
-      --muted2:#7f705d;
-      --line:#ece0cf;
-      --line2:#e2d4bf;
-      --amber:#b45309;
-      --amber-d:#92400e;
-      --amber-deep:#7c3a08;
-    }
+    /* 홈 화면 전용. 색·글꼴 토큰(--hb-*)은 assets/theme.css에 있다 */
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
-      background: var(--paper);
-      color: var(--ink);
-      line-height: 1.7;
-      font-size: 16px;
-      word-break: keep-all;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
+    body { font-size: 16.5px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
     a { color: inherit; text-decoration: none; }
-    .wrap { max-width: 940px; margin: 0 auto; padding: 0 24px; }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 0 28px; }
 
-    /* ─────────── HERO ─────────── */
-    .hero {
-      background: radial-gradient(120% 140% at 100% 0%, var(--wash2) 0%, var(--wash) 42%, var(--paper) 100%);
-      border-bottom: 1px solid var(--line);
+    /* ─────────── 표지: 노선도 ─────────── */
+    .hero { position: relative; overflow: hidden; background: var(--hb-night); color: #f3ece0; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(243,236,224,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(243,236,224,.045) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(120% 90% at 70% 10%, #000 30%, transparent 85%);
+      -webkit-mask-image: radial-gradient(120% 90% at 70% 10%, #000 30%, transparent 85%);
     }
-    .hero-inner { max-width: 940px; margin: 0 auto; padding: 66px 24px 52px; }
+    .hero::after {
+      content: ""; position: absolute; right: -180px; top: -220px; width: 620px; height: 620px; border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(232,137,44,.22), transparent); pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: 72px 28px 26px; }
     .eyebrow {
-      display: inline-block; font-size: 12.5px; font-weight: 800; letter-spacing: .14em;
-      text-transform: uppercase; color: var(--amber-d);
-      border: 1px solid var(--line2); background: rgba(255,255,255,.55);
-      padding: 5px 12px; border-radius: 100px; margin-bottom: 22px;
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 13px; font-weight: 800; letter-spacing: .1em; color: #f2a552; margin-bottom: 26px;
     }
+    .eyebrow::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 3px solid #f2a552; }
     h1.title {
-      font-size: clamp(2rem, 5.2vw, 3.05rem);
-      font-weight: 800; letter-spacing: -0.025em; line-height: 1.18;
-      max-width: 20ch; margin-bottom: 20px; word-break: keep-all;
+      font-size: clamp(2.15rem, 1.3rem + 3.6vw, 3.6rem); font-weight: 850; letter-spacing: -0.035em; line-height: 1.16;
+      max-width: 17ch; margin-bottom: 24px; color: #fbf6ee;
     }
-    h1.title b { color: var(--amber); font-weight: 800; }
-    .lead {
-      font-size: clamp(1rem, 2vw, 1.16rem); color: #4a3f33; max-width: 46ch;
-      line-height: 1.62; margin-bottom: 30px;
-    }
-    .flow { color: var(--amber-d); font-weight: 700; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 26px; }
+    h1.title b { color: #f2a552; font-weight: 850; }
+    .lead { font-size: clamp(1.02rem, .95rem + .45vw, 1.2rem); color: #d9d1c4; max-width: 44ch; line-height: 1.7; margin-bottom: 32px; }
+    .flow { color: #fbf6ee; font-weight: 700; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 22px; }
     .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 15px; font-weight: 700; padding: 12px 22px; border-radius: 100px;
-      transition: transform .16s ease, box-shadow .16s ease, background .16s ease, border-color .16s ease;
+      display: inline-flex; align-items: center; gap: 8px; min-height: 48px;
+      font-size: 15.5px; font-weight: 750; padding: 12px 24px; border-radius: 100px;
+      transition: transform .16s ease, background .16s ease, border-color .16s ease, color .16s ease;
     }
-    .btn-primary { background: var(--amber); color: #fff; box-shadow: 0 6px 18px -6px rgba(180,83,9,.55); }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -8px rgba(180,83,9,.6); background: var(--amber-d); }
-    .btn-ghost { color: var(--amber-d); border: 1px solid var(--line2); background: rgba(255,255,255,.5); }
-    .btn-ghost:hover { border-color: var(--amber); background: #fff; }
-    .hero-meta { font-size: 13px; color: var(--muted); }
-    .hero-meta a { color: var(--amber-d); font-weight: 600; }
-    .hero-meta a:hover { text-decoration: underline; }
+    .btn-primary { background: #e8892c; color: #1a1208; box-shadow: 0 10px 28px -12px rgba(232,137,44,.9); }
+    .btn-primary:hover { transform: translateY(-2px); background: #f2a552; }
+    .btn-ghost { color: #f3ece0; border: 1px solid rgba(243,236,224,.28); }
+    .btn-ghost:hover { border-color: #f2a552; color: #fff; }
+    .hero-meta { font-size: 13.5px; color: #b3ab9e; }
+    .hero-meta a { color: #f3ece0; font-weight: 700; border-bottom: 1px solid rgba(242,165,82,.6); }
+    .hero-meta a:hover { color: #f2a552; }
+
+    .routemap { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: 8px 28px 34px; }
+    .rm { display: block; width: 100%; height: auto; overflow: visible; }
+    .rm-narrow { display: none; }
+    .rm-line { fill: none; stroke: #e8892c; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+    .rm-st { fill: var(--hb-night); stroke: #f3ece0; stroke-width: 4; }
+    .rm-ring { fill: var(--hb-night); stroke: #e8892c; stroke-width: 4; }
+    .rm-no { fill: #b3ab9e; font: 700 17px var(--hb-font); text-anchor: middle; letter-spacing: .04em; }
+    .rm-ph { fill: #f2a552; font: 800 17px var(--hb-font); text-anchor: middle; letter-spacing: .02em; }
+    .rm-narrow .rm-ph { font-size: 15px; }
 
     /* ─────────── 섹션 공통 ─────────── */
-    section { padding: 54px 0; }
+    section { padding: 56px 0; }
     .sec-label {
-      font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
-      color: var(--muted2); margin-bottom: 20px; display: flex; align-items: center; gap: 12px;
+      font-size: 13px; font-weight: 800; letter-spacing: .08em;
+      color: var(--hb-amber-ink); margin-bottom: 22px; display: flex; align-items: center; gap: 12px;
     }
-    .sec-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .sec-label::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 3px solid var(--hb-amber); flex: 0 0 auto; }
+    .sec-label::after { content: ""; flex: 1; height: 1px; background: var(--hb-rule); }
 
     /* ─────────── 빠른 진입 ─────────── */
-    .quick { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .quick { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .quick a {
-      display: flex; align-items: center; gap: 12px;
-      padding: 14px 18px; border: 1px solid var(--line); border-radius: 12px;
-      background: #fff; transition: border-color .15s, background .15s, transform .15s;
+      display: flex; align-items: center; gap: 12px; min-height: 60px;
+      padding: 16px 20px; border: 1px solid var(--hb-rule); border-radius: 16px;
+      background: var(--hb-paper); box-shadow: var(--hb-shadow);
+      transition: border-color .15s, transform .15s, background .15s;
     }
-    .quick a:hover { border-color: var(--amber); background: var(--wash); transform: translateY(-1px); }
-    .quick .q { font-weight: 700; font-size: 14.5px; color: var(--ink); }
-    .quick .a { font-size: 13px; color: var(--amber-d); font-weight: 600; margin-left: auto; white-space: nowrap; }
+    .quick a:hover { border-color: var(--hb-amber); transform: translateY(-2px); }
+    .quick .q { font-weight: 750; font-size: 15.5px; color: var(--hb-ink); letter-spacing: -0.01em; }
+    .quick .a { font-size: 13.5px; color: var(--hb-amber); font-weight: 700; margin-left: auto; white-space: nowrap; }
 
-    /* ─────────── 여정 (7장 지도) ─────────── */
-    .phase { margin-bottom: 30px; }
-    .phase-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; margin: 0 0 8px 2px; }
-    .phase-no { font-size: 12px; font-weight: 800; letter-spacing: .1em; color: #fff; background: var(--amber); border-radius: 6px; padding: 3px 8px; }
-    .phase-name { font-size: 16px; font-weight: 800; color: var(--ink); }
-    .phase-sub { font-size: 13px; color: var(--muted); }
+    /* 전체 검색(site-search.js가 넣는 칸) */
+    html .ss-wrap { margin: 0 0 34px !important; }
+    html .ss-wrap input {
+      font-family: var(--hb-font); font-size: 16px; padding: 15px 18px; border-radius: 14px;
+      background: var(--hb-paper); color: var(--hb-ink); border: 1px solid var(--hb-rule-2);
+    }
+    html .ss-wrap input:focus { border-color: var(--hb-amber); box-shadow: 0 0 0 4px color-mix(in srgb, var(--hb-amber) 20%, transparent); }
+    html .ss-results { background: var(--hb-paper); border-color: var(--hb-rule); border-radius: 14px; }
+    html .ss-item { border-bottom-color: var(--hb-rule); }
+    html .ss-item > a { color: var(--hb-ink); }
+    html .ss-item:hover, html .ss-item.ss-active { background: var(--hb-amber-wash); }
+    html .ss-item.ss-active { box-shadow: inset 3px 0 0 var(--hb-amber); }
+    html .ss-item .ss-h { color: var(--hb-amber-ink); }
+    html .ss-item .ss-p, html .ss-msg, html .ss-more, html .ss-hint { color: var(--hb-ink-2); }
+    html .ss-item .ss-s { color: var(--hb-ink-2); }
+    html .ss-msg strong { color: var(--hb-ink); }
+    html .ss-results mark { background: var(--hb-mark); }
+    html .ss-sugg button { background: var(--hb-amber-wash); border-color: var(--hb-amber-line); color: var(--hb-amber-ink); }
+    html .ss-more { border-top-color: var(--hb-rule); }
 
-    .track { border-left: 2px solid var(--line2); margin-left: 12px; }
+    /* ─────────── 노선: 장 목록 ─────────── */
+    .phase { margin-bottom: 8px; }
+    .phase-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; margin: 0 0 4px 0; padding-left: 50px; position: relative; }
+    .phase-no {
+      font-size: 11.5px; font-weight: 800; letter-spacing: .1em; color: var(--hb-on-amber);
+      background: var(--hb-amber-fill); border-radius: 6px; padding: 3px 9px;
+    }
+    .phase-name { font-size: 17px; font-weight: 800; color: var(--hb-ink); letter-spacing: -0.01em; }
+    .phase-sub { font-size: 13.5px; color: var(--hb-ink-2); }
+    .track { position: relative; margin: 0 0 26px 22px; padding: 6px 0; }
+    .track::before {
+      content: ""; position: absolute; left: -3px; top: 0; bottom: 0; width: 6px; border-radius: 3px;
+      background: var(--hb-amber-fill);
+    }
+    .phase:not(:last-child) .track::after {
+      content: ""; position: absolute; left: -2px; bottom: -34px; height: 34px; width: 4px;
+      background: repeating-linear-gradient(var(--hb-amber-fill) 0 5px, transparent 5px 10px);
+    }
     .chap {
       display: flex; align-items: center; gap: 18px;
-      padding: 16px 14px 16px 24px; position: relative;
-      border-bottom: 1px solid var(--line); transition: background .15s;
+      padding: 18px 18px 18px 40px; margin: 4px 0; position: relative; border-radius: 16px;
+      transition: background .15s;
     }
-    .chap:hover { background: var(--wash); }
-    .chap:hover .chap-no { color: var(--amber); }
-    .chap:hover .go { transform: translateX(3px); color: var(--amber); }
     .chap::before {
-      content: ""; position: absolute; left: -7px; top: 50%; transform: translateY(-50%);
-      width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--line2); transition: border-color .15s;
+      content: ""; position: absolute; left: -11px; top: 50%; transform: translateY(-50%);
+      width: 22px; height: 22px; border-radius: 50%; box-sizing: border-box;
+      background: var(--hb-paper); border: 5px solid var(--hb-amber-fill); transition: background .15s;
     }
-    .chap:hover::before { border-color: var(--amber); }
+    .chap.star::before {
+      left: -15px; width: 30px; height: 30px; border-width: 4px;
+      box-shadow: inset 0 0 0 4px var(--hb-paper), inset 0 0 0 9px var(--hb-amber-fill);
+    }
+    .chap:hover { background: var(--hb-paper-2); }
+    .chap:hover::before { background: var(--hb-amber-fill); }
+    .chap.star:hover::before { box-shadow: inset 0 0 0 4px var(--hb-paper-2), inset 0 0 0 9px var(--hb-amber-fill); background: var(--hb-paper-2); }
+    .chap:hover .go { transform: translateX(4px); color: var(--hb-amber); }
     .chap-no {
-      font-size: 2rem; font-weight: 800; color: var(--muted2); font-variant-numeric: tabular-nums;
-      letter-spacing: -.02em; line-height: 1; flex-shrink: 0; width: 44px; text-align: center; transition: color .15s;
+      font-size: 1.9rem; font-weight: 850; color: var(--hb-rule-2); font-variant-numeric: tabular-nums;
+      letter-spacing: -.03em; line-height: 1; flex-shrink: 0; width: 56px; text-align: left; transition: color .15s;
     }
+    .chap:hover .chap-no { color: var(--hb-amber); }
     .chap-main { flex: 1; min-width: 0; }
-    .chap-title { font-size: 1.1rem; font-weight: 700; color: var(--ink); }
+    .chap-title { font-size: 1.14rem; font-weight: 750; color: var(--hb-ink); letter-spacing: -0.015em; line-height: 1.45; }
     .chap-title .kind {
-      font-size: 11px; font-weight: 700; color: var(--amber-d); background: var(--wash2);
-      border: 1px solid var(--line2); border-radius: 100px; padding: 1px 8px; margin-left: 8px; vertical-align: middle;
+      display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--hb-amber-ink); background: var(--hb-amber-wash);
+      border: 1px solid var(--hb-amber-line); border-radius: 100px; padding: 0 9px; margin-left: 8px; vertical-align: 2px; line-height: 1.7;
     }
-    .chap-desc { font-size: 13.5px; color: var(--muted); line-height: 1.5; margin-top: 3px; }
-    .go { flex-shrink: 0; font-size: 20px; color: var(--muted2); transition: transform .15s, color .15s; }
+    .chap-desc { font-size: 14.5px; color: var(--hb-ink-2); line-height: 1.6; margin-top: 4px; }
+    .go { flex-shrink: 0; font-size: 20px; color: var(--hb-rule-2); transition: transform .15s, color .15s; }
     .chap.star .chap-title::after {
-      content: "중심 장"; font-size: 10.5px; font-weight: 800; color: #fff; background: var(--amber);
-      border-radius: 100px; padding: 2px 8px; margin-left: 8px; vertical-align: middle; letter-spacing: .03em;
+      content: "환승 · 중심 장"; display: inline-block; font-size: 11px; font-weight: 800; color: var(--hb-on-amber); background: var(--hb-amber-fill);
+      border-radius: 100px; padding: 0 9px; margin-left: 8px; vertical-align: 2px; line-height: 1.8; letter-spacing: .02em;
     }
 
     /* ─────────── 저자 도구 ─────────── */
-    .tools { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .tool { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #fff; transition: border-color .15s, box-shadow .15s, transform .15s; }
-    .tool:hover { border-color: var(--amber); box-shadow: 0 8px 22px -12px rgba(124,58,8,.4); transform: translateY(-2px); }
-    .tool-thumb { aspect-ratio: 40 / 21; background: var(--wash2); overflow: hidden; border-bottom: 1px solid var(--line); }
+    .tools { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .tool {
+      display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--hb-rule); border-radius: 18px;
+      background: var(--hb-paper); box-shadow: var(--hb-shadow); transition: border-color .15s, transform .15s;
+    }
+    .tool:hover { border-color: var(--hb-amber); transform: translateY(-3px); }
+    .tool-thumb { aspect-ratio: 40 / 21; background: var(--hb-paper-3); overflow: hidden; border-bottom: 1px solid var(--hb-rule); }
     .tool-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
-    .tool:hover .tool-thumb img { transform: scale(1.045); }
-    .tool-body { display: flex; flex-direction: column; flex: 1; padding: 16px 20px 18px; }
-    .tool .rel { font-size: 11px; font-weight: 800; letter-spacing: .04em; color: var(--amber-d); text-transform: uppercase; margin-bottom: 8px; }
-    .tool h3 { font-size: 1.02rem; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
-    .tool p { font-size: 13px; color: var(--muted); line-height: 1.55; }
-    .tool .ext { font-size: 12.5px; color: var(--amber-d); font-weight: 600; margin-top: auto; padding-top: 12px; display: inline-block; }
-    .tool .ext.lock { color: var(--muted2); }
-    .tool .ext.lock b { color: var(--amber-d); font-weight: 700; }
-    .tools-note { font-size: 12.5px; color: var(--muted2); margin-top: 14px; }
+    .tool:hover .tool-thumb img { transform: scale(1.04); }
+    .tool-body { display: flex; flex-direction: column; flex: 1; padding: 18px 22px 20px; }
+    .tool .rel { font-size: 12px; font-weight: 800; letter-spacing: .03em; color: var(--hb-amber); margin-bottom: 8px; }
+    .tool h3 { font-size: 1.08rem; font-weight: 750; color: var(--hb-ink); margin-bottom: 6px; letter-spacing: -0.015em; line-height: 1.45; }
+    .tool p { font-size: 14px; color: var(--hb-ink-2); line-height: 1.6; }
+    .tool .ext { font-size: 13.5px; color: var(--hb-amber); font-weight: 700; margin-top: auto; padding-top: 14px; display: inline-block; }
+    .tool .ext.lock { color: var(--hb-ink-2); }
+    .tool .ext.lock b { color: var(--hb-amber); font-weight: 750; }
+    .tools-note { font-size: 13px; color: var(--hb-ink-2); margin-top: 16px; }
 
-    /* ─────────── 푸터 ─────────── */
-    footer { border-top: 1px solid var(--line); background: var(--wash); font-size: 13px; color: var(--muted); line-height: 1.9; }
-    .foot-inner { max-width: 940px; margin: 0 auto; padding: 34px 24px 46px; }
-    .foot-author { font-size: 14.5px; color: var(--ink); font-weight: 700; margin-bottom: 4px; }
-    .foot-author a { color: var(--amber-d); }
-    footer a { color: var(--amber-d); font-weight: 600; }
+    /* ─────────── 지은이 ─────────── */
+    .author-card {
+      display: grid; grid-template-columns: 132px 1fr; gap: 28px; align-items: center;
+      padding: 30px 32px; border-radius: 22px; background: var(--hb-paper-2); border: 1px solid var(--hb-rule);
+      box-shadow: var(--hb-shadow);
+    }
+    .author-photo {
+      width: 132px; height: 132px; border-radius: 50%; object-fit: cover; display: block; background: #fff;
+      box-shadow: 0 0 0 4px var(--hb-paper-2), 0 0 0 8px var(--hb-amber-fill);
+    }
+    .author-kicker { font-size: 12.5px; font-weight: 800; letter-spacing: .08em; color: var(--hb-amber); }
+    .author-name { font-size: 1.5rem; font-weight: 850; letter-spacing: -0.03em; color: var(--hb-ink); margin: 2px 0 10px; }
+    .author-bio { font-size: 15.5px; line-height: 1.8; color: var(--hb-ink); max-width: 60ch; }
+    .author-bio .tag { font-weight: 750; color: var(--hb-amber-ink); }
+    .author-links { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 10px; }
+    .author-links a {
+      display: inline-flex; align-items: center; min-height: 40px; padding: 8px 16px; border-radius: 100px;
+      font-size: 14px; font-weight: 700; border: 1px solid var(--hb-rule-2); color: var(--hb-ink); background: var(--hb-paper);
+      transition: border-color .15s, color .15s;
+    }
+    .author-links a:hover { border-color: var(--hb-amber); color: var(--hb-amber); }
+    .author-links a.primary { background: var(--hb-amber-fill); border-color: var(--hb-amber-fill); color: var(--hb-on-amber); }
+    .author-links a.primary:hover { color: var(--hb-on-amber); filter: brightness(1.06); }
+
+    /* ─────────── 꼬리말 ─────────── */
+    footer { border-top: 1px solid var(--hb-rule); background: var(--hb-paper-2); font-size: 13.5px; color: var(--hb-ink-2); line-height: 1.9; }
+    .foot-inner { max-width: 1000px; margin: 0 auto; padding: 36px 28px 52px; }
+    .foot-author { font-size: 14.5px; color: var(--hb-ink); font-weight: 750; margin-bottom: 4px; }
+    footer a { color: var(--hb-amber); font-weight: 650; }
     footer a:hover { text-decoration: underline; }
 
-    .ss-wrap { margin: 0 0 30px !important; }
-
-    @media (max-width: 680px) {
+    @media (max-width: 720px) {
+      body { font-size: 16.5px; }
+      .wrap { padding: 0 20px; }
+      .hero-inner { padding: 52px 20px 18px; }
+      .routemap { padding: 4px 20px 26px; }
+      .rm-wide { display: none; }
+      .rm-narrow { display: block; }
       .quick, .tools { grid-template-columns: 1fr; }
-      .chap-no { font-size: 1.6rem; width: 36px; }
-      .go { display: none; }
-      .hero-inner { padding: 48px 24px 40px; }
+      .quick a { flex-wrap: wrap; gap: 2px 12px; }
       .quick .a { margin-left: 0; }
-      .quick a { flex-wrap: wrap; gap: 4px 12px; }
+      section { padding: 44px 0; }
+      .phase-head { padding-left: 40px; }
+      .chap { padding: 16px 10px 16px 30px; gap: 12px; }
+      .chap-no { font-size: 1.4rem; width: 40px; }
+      .go { display: none; }
+      .chap-title { font-size: 1.06rem; }
+      .chap.star .chap-title::after { content: "중심 장"; }
+      .author-card { grid-template-columns: 1fr; padding: 24px 20px; gap: 18px; text-align: left; }
+      .author-photo { width: 104px; height: 104px; }
+    }
+    @media print {
+      .hero { background: #fff; color: #000; }
+      .routemap, .ss-wrap { display: none !important; }
     }
   </style>
-  <link rel="stylesheet" href="assets/common.css">
 </head>
 <body>
 <a class="skip-link" href="#content">본문 바로가기</a>
 
-  <!-- ═══════════ HERO ═══════════ -->
+  <!-- ═══════════ 표지: 노선도 ═══════════ -->
   <header class="hero">
     <div class="hero-inner">
-      <span class="eyebrow">공교육 AX 전략 핸드북 · 2026</span>
+      <p class="eyebrow">공교육 AX 전략 핸드북 · 2026</p>
       <h1 class="title">인공지능전환(AX), 학교는 <b>무엇을·어떻게</b> 준비하는가</h1>
       <p class="lead"><span class="flow">정책 → 전략 → 현장 → 윤리 → 에이전트</span>. 전략 선언(0장)과 일곱 개 장으로 엮어, 교사·학교 관리자·교육정책 담당자가 오늘 움직일 수 있게 정리한 안내서입니다.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="strategy/Strategy_Declaration_Chapter.html">0장 전략 선언부터 읽기 →</a>
         <a class="btn btn-ghost" href="quiz/Assessment_Quiz.html">문항으로 점검</a>
       </div>
-      <p class="hero-meta">저자 <a href="https://tigerjk9.github.io/" target="_blank" rel="noopener">김진관(닷커넥터)</a> · 한국 초·중·고 공교육 · 2026년 정책 기준 · 공식 자료 수집일 2026년 12월 20일</p>
+      <p class="hero-meta"><a href="#author">닷커넥터 김진관</a> 지음 · 한국 초·중·고 공교육 · 2026년 정책 기준 · 공식 자료 수집일 2026년 12월 20일</p>
+    </div>
+    <div class="routemap" aria-hidden="true">
+      <svg class="rm rm-wide" viewBox="0 0 1040 170" role="presentation" focusable="false"><path d="M60 104 H322 L372 52 H573 L623 104 H985" class="rm-line"/><circle cx="60" cy="104" r="15" class="rm-ring"/><circle cx="60" cy="104" r="9" class="rm-st"/><text x="60" y="146" class="rm-no">00</text><circle cx="165" cy="104" r="9" class="rm-st"/><text x="165" y="146" class="rm-no">01</text><circle cx="270" cy="104" r="9" class="rm-st"/><text x="270" y="146" class="rm-no">02</text><circle cx="420" cy="52" r="15" class="rm-ring"/><circle cx="420" cy="52" r="9" class="rm-st"/><text x="420" y="94" class="rm-no">03</text><circle cx="525" cy="52" r="9" class="rm-st"/><text x="525" y="94" class="rm-no">04</text><circle cx="675" cy="104" r="9" class="rm-st"/><text x="675" y="146" class="rm-no">05</text><circle cx="780" cy="104" r="9" class="rm-st"/><text x="780" y="146" class="rm-no">06</text><circle cx="885" cy="104" r="9" class="rm-st"/><text x="885" y="146" class="rm-no">07</text><circle cx="985" cy="104" r="15" class="rm-ring"/><circle cx="985" cy="104" r="9" class="rm-st"/><text x="985" y="146" class="rm-no">부록</text><text x="165" y="64" class="rm-ph">이해</text><text x="472" y="16" class="rm-ph">설계와 실행</text><text x="830" y="64" class="rm-ph">전환의 조건</text></svg>
+      <svg class="rm rm-narrow" viewBox="0 0 408 100" role="presentation" focusable="false"><path d="M24 70 H124 L144 38 H224 L244 70 H384" class="rm-line"/><circle cx="24" cy="70" r="11" class="rm-ring"/><circle cx="24" cy="70" r="6.5" class="rm-st"/><circle cx="64" cy="70" r="6.5" class="rm-st"/><circle cx="104" cy="70" r="6.5" class="rm-st"/><circle cx="164" cy="38" r="11" class="rm-ring"/><circle cx="164" cy="38" r="6.5" class="rm-st"/><circle cx="204" cy="38" r="6.5" class="rm-st"/><circle cx="264" cy="70" r="6.5" class="rm-st"/><circle cx="304" cy="70" r="6.5" class="rm-st"/><circle cx="344" cy="70" r="6.5" class="rm-st"/><circle cx="384" cy="70" r="11" class="rm-ring"/><circle cx="384" cy="70" r="6.5" class="rm-st"/><text x="64" y="98" class="rm-ph">이해</text><text x="184" y="16" class="rm-ph">설계와 실행</text><text x="324" y="98" class="rm-ph">전환의 조건</text></svg>
     </div>
   </header>
 
@@ -428,12 +512,29 @@
       </script>
     </section>
 
+    <!-- ═══════════ 지은이 ═══════════ -->
+    <section id="author">
+      <div class="sec-label">지은이</div>
+      <div class="author-card">
+        <img class="author-photo" src="assets/brand/profile.jpg" alt="닷커넥터 김진관 캐리커처" width="132" height="132" loading="lazy">
+        <div>
+          <div class="author-kicker">DOT CONNECTOR</div>
+          <p class="author-name">닷커넥터 김진관</p>
+          <p class="author-bio">대전의 초등학교 과학 교사입니다. <span class="tag">질문 중심 수업</span>과 <span class="tag">학습과학</span> 연구를 바탕으로, 아이들이 AI 앞에서도 스스로 생각하는 힘을 지키는 <span class="tag">AI 리터러시</span> 수업을 설계합니다. 교실에서 시작해 검증한 것을 학교로 넓히는 길을 이 핸드북에 담았습니다. 배움·나눔·성장을 추구하는 연결주의자.</p>
+          <div class="author-links">
+            <a class="primary" href="https://tigerjk9.github.io/about/" target="_blank" rel="noopener">저자 소개 보기 ↗</a>
+            <a href="https://tigerjk9.github.io/" target="_blank" rel="noopener">블로그 「닷커넥터의 지식과 경험의 발자국」 ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </div>
 
-  <!-- ═══════════ 푸터 ═══════════ -->
+  <!-- ═══════════ 꼬리말 ═══════════ -->
   <footer>
     <div class="foot-inner">
-      <div class="foot-author">저자 <a href="https://tigerjk9.github.io/" target="_blank" rel="noopener">김진관(닷커넥터)</a> · 배움·나눔·성장을 추구하는 연결주의자</div>
+      <div class="foot-author">공교육 특화 AX 전략 핸드북 · 닷커넥터 김진관 지음</div>
       한국 초·중·고 공교육 · 2026년 정책 기준 · 공식 자료 수집일 2026년 12월 20일<br>
       주요 출처: <a href="https://www.moe.go.kr" target="_blank" rel="noopener">교육부</a> · <a href="https://www.keris.or.kr" target="_blank" rel="noopener">KERIS</a> · <a href="https://www.unesco.org/en/digital-education/artificial-intelligence" target="_blank" rel="noopener">UNESCO</a> · <a href="https://www.oecd.org" target="_blank" rel="noopener">OECD</a><br>
       정책은 계속 변화하므로 각 장의 출처에서 최신 상태를 확인하시기 바랍니다.

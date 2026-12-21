@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#b45309"/><text x="32" y="43" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="30" font-weight="800" fill="#fff" letter-spacing="-1">AX</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>공교육 AX 전략 핸드북</title>
+  <rect width="64" height="64" rx="14" fill="#171a22"/>
+  <path d="M12 44 H24 L38 22 H52" fill="none" stroke="#e8892c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="12" cy="44" r="5.5" fill="#171a22" stroke="#f6efe3" stroke-width="3.5"/>
+  <circle cx="31" cy="33" r="8" fill="#171a22" stroke="#f6efe3" stroke-width="3.5"/>
+  <circle cx="31" cy="33" r="3" fill="#f2a552"/>
+  <circle cx="52" cy="22" r="5.5" fill="#171a22" stroke="#f6efe3" stroke-width="3.5"/>
+</svg>
