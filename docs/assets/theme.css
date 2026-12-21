@@ -55,7 +55,7 @@
 }
 
 /* ── 2. 토큰: 어두운 화면(기기 설정을 따름) ── */
-@media screen and (prefers-color-scheme: dark) {
+@media screen {
   :root {
     --hb-paper:   #121419;
     --hb-paper-2: #191c24;
@@ -371,7 +371,7 @@ html .qz-result.ok { color: var(--hb-green); }
 html .qz-result.no { color: var(--hb-red); }
 
 /* ── 7. 어두운 화면에서만 손볼 것 ── */
-@media screen and (prefers-color-scheme: dark) {
+@media screen {
   main figure svg, main .fig-scroll > svg { background: #fbf8f2; border-radius: 14px; padding: 10px; }
   .hb-foot img { background: #fff; }
   .skip-link { background: var(--hb-amber-fill); color: var(--hb-on-amber) !important; }
